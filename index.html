@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tamra — Everything you own. One place.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal:      #0A2F2C;
+  --teal-mid:  #0F5C53;
+  --gold:      #C8A96E;
+  --gold-lt:   rgba(200,169,110,0.15);
+  --cream:     #F0EDE6;
+  --cream-dk:  #E8E3DA;
+  --beige-mid: #D4CEC4;
+  --warm-text: #2C2820;
+  --warm-muted:#7A7268;
+  --off-white: #F7F7F5;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden;background:var(--teal);}
+
+/* ── GRAIN ── */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:999;opacity:.5;}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:22px 52px;display:flex;justify-content:space-between;align-items:center;transition:background .4s;}
+nav.scrolled{background:rgba(10,47,44,.96);backdrop-filter:blur(12px);}
+.nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.nav-frond svg{width:26px;height:30px;}
+.nav-name{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:21px;letter-spacing:.14em;color:var(--gold);}
+.nav-cta{background:transparent;border:1px solid rgba(200,169,110,.4);color:var(--gold);padding:9px 24px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:all .25s;border-radius:1px;}
+.nav-cta:hover{background:var(--gold-lt);border-color:var(--gold);}
+
+/* ── HERO (dark) ── */
+.hero{min-height:100vh;background:var(--teal);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:130px 48px 100px;position:relative;overflow:hidden;}
+.hero-glow{position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);width:900px;height:700px;background:radial-gradient(ellipse,rgba(15,92,83,.45) 0%,transparent 65%);pointer-events:none;}
+.hero-frond-bg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:60vw;max-width:600px;opacity:.035;pointer-events:none;}
+
+.eyebrow{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:32px;display:flex;align-items:center;justify-content:center;gap:14px;position:relative;z-index:2;animation:fadeUp .7s ease both;}
+.eyebrow span{display:block;width:36px;height:1px;background:rgba(200,169,110,.35);}
+
+.hero-title{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(54px,8.5vw,100px);line-height:1;color:var(--off-white);margin-bottom:20px;position:relative;z-index:2;animation:fadeUp .7s ease .1s both;}
+.hero-title em{color:var(--gold);font-style:italic;}
+
+/* Flipping word */
+.flip-wrap{display:inline-block;position:relative;overflow:hidden;vertical-align:bottom;}
+.flip-word{display:inline-block;font-style:italic;color:#fff;}
+.flip-word.flip-in{animation:flipIn .5s cubic-bezier(.22,1,.36,1) forwards;}
+.flip-word.flip-out{animation:flipOut .4s cubic-bezier(.55,0,1,.45) forwards;}
+
+.hero-sub{font-size:clamp(16px,1.8vw,20px);font-weight:300;color:rgba(247,247,245,.6);max-width:540px;line-height:1.75;margin-bottom:52px;position:relative;z-index:2;animation:fadeUp .7s ease .25s both;}
+.hero-sub strong{color:rgba(247,247,245,.9);font-weight:400;}
+
+/* Waitlist */
+.wl-wrap{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:0;width:100%;max-width:460px;animation:fadeUp .7s ease .35s both;}
+.wl-form{display:flex;width:100%;}
+.wl-form input{flex:1;background:rgba(247,247,245,.07);border:1px solid rgba(200,169,110,.3);border-right:none;color:#ffffff;padding:14px 20px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:300;outline:none;border-radius:2px 0 0 2px;transition:border-color .2s;}
+.wl-form input::placeholder{color:rgba(247,247,245,.28);}
+.wl-form input:focus{border-color:rgba(200,169,110,.7);}
+.wl-form button{background:var(--gold);color:var(--teal);border:none;padding:14px 28px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;letter-spacing:.07em;cursor:pointer;border-radius:0 2px 2px 0;transition:background .2s;white-space:nowrap;}
+.wl-form button:hover{background:#dbbf82;}
+.wl-note{font-size:11px;color:rgba(247,247,245,.25);margin-top:11px;letter-spacing:.04em;}
+.wl-success{display:none;color:var(--gold);font-size:14px;font-weight:300;letter-spacing:.04em;padding:14px 0;align-items:center;gap:10px;}
+
+.scroll-hint{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(247,247,245,.2);font-size:9px;letter-spacing:.18em;text-transform:uppercase;z-index:2;animation:fadeUp .8s ease .9s both;}
+.scroll-line{width:1px;height:44px;background:linear-gradient(to bottom,rgba(200,169,110,.5),transparent);animation:pulse 2.2s ease-in-out infinite;}
+
+/* ── POSITIONING STRIP (dark→light transition) ── */
+.position-strip{background:linear-gradient(to bottom,var(--teal) 0%,var(--cream) 100%);padding:80px 52px;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;max-width:100%;}
+.pos-card{padding:48px 40px;position:relative;}
+.pos-card:nth-child(1){background:rgba(10,47,44,.4);}
+.pos-card:nth-child(2){background:rgba(10,47,44,.25);}
+.pos-card:nth-child(3){background:rgba(240,237,230,.6);}
+.pos-num{font-family:'Cormorant Garamond',serif;font-size:11px;font-weight:400;letter-spacing:.2em;color:var(--gold);margin-bottom:20px;}
+.pos-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;line-height:1.2;margin-bottom:12px;}
+.pos-card:nth-child(1) .pos-title,.pos-card:nth-child(2) .pos-title{color:var(--off-white);}
+.pos-card:nth-child(3) .pos-title{color:var(--warm-text);}
+.pos-desc{font-size:13px;font-weight:300;line-height:1.8;}
+.pos-card:nth-child(1) .pos-desc,.pos-card:nth-child(2) .pos-desc{color:rgba(247,247,245,.5);}
+.pos-card:nth-child(3) .pos-desc{color:var(--warm-muted);}
+.pos-line{position:absolute;top:0;left:40px;right:40px;height:1px;background:rgba(200,169,110,.2);}
+
+/* ── LIGHT SECTIONS (cream/beige) ── */
+.light{background:var(--cream);}
+.light-alt{background:var(--cream-dk);}
+
+section.tracks{background:var(--cream);padding:100px 52px;}
+.tracks-inner{max-width:1160px;margin:0 auto;}
+.section-label{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--teal-mid);margin-bottom:18px;display:flex;align-items:center;gap:12px;}
+.section-label::after{content:'';display:block;width:28px;height:1px;background:rgba(15,92,83,.3);}
+.section-title-light{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,5vw,58px);font-weight:300;line-height:1.1;color:var(--warm-text);margin-bottom:20px;}
+.section-title-light em{color:var(--teal-mid);font-style:italic;}
+.section-sub-light{font-size:16px;font-weight:300;color:var(--warm-muted);line-height:1.8;max-width:500px;margin-bottom:60px;}
+
+/* Asset class grid */
+.asset-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.asset-card{background:#fff;border:1px solid var(--cream-dk);padding:28px 24px;border-radius:2px;transition:all .25s;cursor:default;}
+.asset-card:hover{border-color:rgba(15,92,83,.25);transform:translateY(-2px);box-shadow:0 8px 32px rgba(10,47,44,.06);}
+.asset-icon{width:32px;height:32px;margin-bottom:14px;color:var(--teal-mid);}
+.asset-name{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:400;color:var(--warm-text);margin-bottom:6px;}
+.asset-desc{font-size:12px;font-weight:300;color:var(--warm-muted);line-height:1.7;}
+
+/* ── DECISIONS SECTION ── */
+section.decisions{background:var(--cream-dk);padding:100px 52px;border-top:1px solid rgba(200,169,110,.15);}
+.decisions-inner{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.decisions-text{}
+.decisions-metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.metric-card{background:#fff;border:1px solid var(--cream-dk);padding:24px 20px;border-radius:2px;}
+.metric-card.accent{background:var(--teal);border-color:var(--teal);}
+.metric-label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--warm-muted);margin-bottom:8px;}
+.metric-card.accent .metric-label{color:rgba(200,169,110,.5);}
+.metric-value{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:var(--warm-text);line-height:1;}
+.metric-card.accent .metric-value{color:var(--gold);}
+.metric-sub{font-size:11px;font-weight:300;color:var(--warm-muted);margin-top:4px;}
+.metric-card.accent .metric-sub{color:rgba(247,247,245,.4);}
+
+/* Flags */
+.flag-row{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap;}
+.flag-pill{font-size:11px;color:var(--warm-muted);padding:4px 10px;border:1px solid var(--beige-mid);border-radius:2px;background:#fff;}
+
+/* ── GROW SECTION ── */
+section.grow{background:var(--cream);padding:100px 52px;border-top:1px solid rgba(200,169,110,.15);}
+.grow-inner{max-width:1160px;margin:0 auto;}
+.grow-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:60px;background:var(--beige-mid);}
+.grow-card{background:var(--cream);padding:44px 36px;transition:background .25s;}
+.grow-card:hover{background:#fff;}
+.grow-tag{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal-mid);margin-bottom:16px;font-weight:400;}
+.grow-title{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:400;color:var(--warm-text);margin-bottom:10px;line-height:1.2;}
+.grow-desc{font-size:13px;font-weight:300;color:var(--warm-muted);line-height:1.8;}
+
+/* ── FAMILY SECTION ── */
+section.family{background:var(--teal);padding:100px 52px;}
+.family-inner{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr;gap:80px;align-items:center;}
+.family-title{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,5vw,60px);font-weight:300;color:var(--off-white);line-height:1.1;margin-bottom:20px;}
+.family-title em{color:var(--gold);font-style:italic;}
+.family-sub{font-size:16px;font-weight:300;color:rgba(247,247,245,.55);line-height:1.8;max-width:440px;}
+.family-points{display:flex;flex-direction:column;gap:28px;}
+.family-point{display:flex;gap:16px;align-items:flex-start;}
+.fp-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:8px;}
+.fp-title{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:400;color:var(--off-white);margin-bottom:5px;}
+.fp-desc{font-size:13px;font-weight:300;color:rgba(247,247,245,.45);line-height:1.7;}
+
+/* ── PRIVACY BANNER ── */
+.privacy-banner{background:var(--cream-dk);border-top:1px solid rgba(200,169,110,.12);border-bottom:1px solid rgba(200,169,110,.12);padding:48px 52px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;}
+.privacy-left{display:flex;align-items:center;gap:20px;}
+.privacy-icon{width:44px;height:44px;border:1px solid rgba(15,92,83,.25);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--teal-mid);}
+.privacy-text-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:var(--warm-text);margin-bottom:4px;}
+.privacy-text-sub{font-size:13px;font-weight:300;color:var(--warm-muted);}
+
+/* ── FOOTER CTA (dark) ── */
+section.footer-cta{background:var(--teal);padding:120px 52px;text-align:center;border-top:1px solid rgba(200,169,110,.08);}
+.footer-cta-title{font-family:'Cormorant Garamond',serif;font-size:clamp(40px,6vw,72px);font-weight:300;color:var(--off-white);line-height:1.05;margin-bottom:16px;}
+.footer-cta-title em{color:var(--gold);font-style:italic;}
+.footer-cta-sub{font-size:16px;font-weight:300;color:rgba(247,247,245,.45);margin-bottom:52px;line-height:1.7;}
+.designed-for{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:rgba(200,169,110,.5);margin-bottom:40px;}
+
+/* ── FOOTER ── */
+footer{background:var(--teal);border-top:1px solid rgba(200,169,110,.08);padding:36px 52px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+.footer-brand{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:300;color:var(--gold);letter-spacing:.1em;}
+.footer-copy{font-size:11px;color:rgba(247,247,245,.2);letter-spacing:.04em;}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+@keyframes pulse{0%,100%{opacity:.4;}50%{opacity:1;}}
+@keyframes flipIn{from{transform:translateY(100%);opacity:0;}to{transform:translateY(0);opacity:1;}}
+@keyframes flipOut{from{transform:translateY(0);opacity:1;}to{transform:translateY(-100%);opacity:0;}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  nav{padding:18px 24px;}
+  .hero{padding:110px 24px 80px;}
+  .position-strip{grid-template-columns:1fr;padding:0;}
+  .pos-card:nth-child(1){background:rgba(10,47,44,.6);}
+  .pos-card:nth-child(2){background:rgba(10,47,44,.35);}
+  .pos-card:nth-child(3){background:var(--cream);}
+  section.tracks,section.decisions,section.grow,section.family,section.footer-cta{padding:72px 24px;}
+  .asset-grid{grid-template-columns:repeat(2,1fr);}
+  .decisions-inner{grid-template-columns:1fr;gap:48px;}
+  .grow-grid{grid-template-columns:1fr;}
+  .family-inner{grid-template-columns:1fr;gap:48px;}
+  .privacy-banner{padding:40px 24px;flex-direction:column;align-items:flex-start;}
+  footer{padding:28px 24px;flex-direction:column;align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-brand" href="#">
+    <div class="nav-frond">
+      <svg viewBox="175 95 135 145" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 297.491 106.842 C 282.706 118.736, 274.807 127.470, 266.763 140.820 C 263.058 146.969, 260.283 152, 260.597 152 C 260.910 152, 266.416 148.223, 272.833 143.607 C 286.759 133.588, 296.285 123.963, 301.445 114.694 C 304.763 108.736, 309.452 98, 308.737 98 C 308.597 98, 303.537 101.979, 297.491 106.842 M 270.482 102.637 C 257.180 111.447, 249.975 124.071, 245.449 146.500 C 244.046 153.456, 242.641 158.227, 239.562 166.500 C 239.097 167.752, 239.991 167.191, 241.955 165 C 252.059 153.725, 258.286 142.728, 264.321 125.500 C 268.752 112.852, 270.521 108.719, 273.577 103.878 C 276.461 99.310, 275.866 99.071, 270.482 102.637 M 233.833 126.225 C 229.280 131.868, 226.643 136.320, 223.897 143 C 221.901 147.856, 221.570 150.818, 221.068 168.310 L 220.500 188.119 222.543 185.553 C 225.623 181.683, 231.008 168.491, 232.533 161.075 C 233.277 157.459, 234.379 149.100, 234.982 142.500 C 235.584 135.900, 236.485 128.713, 236.983 126.528 C 237.482 124.344, 237.753 122.420, 237.586 122.253 C 237.419 122.086, 235.730 123.873, 233.833 126.225 M 299.500 140.423 C 296.200 142.704, 288.775 146.547, 283 148.965 C 270.024 154.396, 256.296 161.890, 248.891 167.586 C 243.050 172.078, 226 189.613, 226 191.127 C 226 191.605, 228.781 189.948, 232.181 187.446 C 241.109 180.873, 249.254 176.552, 259.500 172.952 C 279.939 165.771, 288.361 160.689, 297 150.321 C 301.625 144.771, 306.543 137.167, 305.876 136.598 C 305.669 136.421, 302.800 138.143, 299.500 140.423 M 294.267 169.588 C 289.226 173.533, 283.257 175.747, 267.490 179.519 C 259.384 181.458, 249.393 184.444, 245.287 186.153 C 236.299 189.895, 223.548 198.145, 211.966 207.713 C 201.786 216.123, 188.246 225.101, 181.429 227.961 C 177.156 229.754, 176.966 229.944, 180 229.389 C 187.238 228.064, 203.298 221.582, 213.712 215.781 C 233.377 204.827, 243.383 200.213, 254.435 197.007 C 277.442 190.331, 284.738 186.145, 293.152 174.795 C 295.956 171.012, 298.068 167.735, 297.845 167.511 C 297.622 167.288, 296.012 168.223, 294.267 169.588" fill="#C8A96E" stroke="none" fill-rule="evenodd"/>
+      </svg>
+    </div>
+    <span class="nav-name">Tamra</span>
+  </a>
+  <a href="#waitlist" class="nav-cta">Join Waitlist</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <svg class="hero-frond-bg" viewBox="175 95 135 145" xmlns="http://www.w3.org/2000/svg">
+    <path d="M 297.491 106.842 C 282.706 118.736, 274.807 127.470, 266.763 140.820 C 263.058 146.969, 260.283 152, 260.597 152 C 260.910 152, 266.416 148.223, 272.833 143.607 C 286.759 133.588, 296.285 123.963, 301.445 114.694 C 304.763 108.736, 309.452 98, 308.737 98 C 308.597 98, 303.537 101.979, 297.491 106.842 M 270.482 102.637 C 257.180 111.447, 249.975 124.071, 245.449 146.500 C 244.046 153.456, 242.641 158.227, 239.562 166.500 C 239.097 167.752, 239.991 167.191, 241.955 165 C 252.059 153.725, 258.286 142.728, 264.321 125.500 C 268.752 112.852, 270.521 108.719, 273.577 103.878 C 276.461 99.310, 275.866 99.071, 270.482 102.637 M 233.833 126.225 C 229.280 131.868, 226.643 136.320, 223.897 143 C 221.901 147.856, 221.570 150.818, 221.068 168.310 L 220.500 188.119 222.543 185.553 C 225.623 181.683, 231.008 168.491, 232.533 161.075 C 233.277 157.459, 234.379 149.100, 234.982 142.500 C 235.584 135.900, 236.485 128.713, 236.983 126.528 C 237.482 124.344, 237.753 122.420, 237.586 122.253 C 237.419 122.086, 235.730 123.873, 233.833 126.225 M 299.500 140.423 C 296.200 142.704, 288.775 146.547, 283 148.965 C 270.024 154.396, 256.296 161.890, 248.891 167.586 C 243.050 172.078, 226 189.613, 226 191.127 C 226 191.605, 228.781 189.948, 232.181 187.446 C 241.109 180.873, 249.254 176.552, 259.500 172.952 C 279.939 165.771, 288.361 160.689, 297 150.321 C 301.625 144.771, 306.543 137.167, 305.876 136.598 C 305.669 136.421, 302.800 138.143, 299.500 140.423 M 294.267 169.588 C 289.226 173.533, 283.257 175.747, 267.490 179.519 C 259.384 181.458, 249.393 184.444, 245.287 186.153 C 236.299 189.895, 223.548 198.145, 211.966 207.713 C 201.786 216.123, 188.246 225.101, 181.429 227.961 C 177.156 229.754, 176.966 229.944, 180 229.389 C 187.238 228.064, 203.298 221.582, 213.712 215.781 C 233.377 204.827, 243.383 200.213, 254.435 197.007 C 277.442 190.331, 284.738 186.145, 293.152 174.795 C 295.956 171.012, 298.068 167.735, 297.845 167.511 C 297.622 167.288, 296.012 168.223, 294.267 169.588" fill="#C8A96E" stroke="none" fill-rule="evenodd"/>
+  </svg>
+
+  <div class="eyebrow"><span></span>Your wealth, complete<span></span></div>
+
+  <h1 class="hero-title" style="position:relative;z-index:2;">
+    Everything you own<br><span style="color:var(--cream);font-style:normal">[</span><span style="background:rgba(200,169,110,0.35);padding:2px 12px;border-radius:3px;display:inline-block"><span class="flip-word flip-in" id="flip-word" style="color:#fff;font-style:italic">real estate</span></span><span style="color:var(--cream);font-style:normal">]</span><br>One place.
+  </h1>
+
+  <p class="hero-sub" style="position:relative;z-index:2;">
+    If you own it, Tamra tracks it.<br>
+    <strong>Real estate · Investments · Bank accounts · Sukuk · Crypto</strong><br>
+    One place. Always current. Always yours.
+  </p>
+
+  <div id="waitlist" class="wl-wrap">
+    <form class="wl-form" id="hero-form" onsubmit="handleWaitlist(event,'hero')">
+      <input type="email" id="hero-email" placeholder="your@email.com" required>
+      <button type="submit">Join Waitlist</button>
+    </form>
+    <div class="wl-success" id="hero-success">✦ &nbsp;You're on the list. We'll be in touch.</div>
+    <p class="wl-note">Designed for portfolios of $1M+ · Private beta · No spam</p>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Discover</span>
+  </div>
+</section>
+
+<!-- THREE PILLARS — dark to light transition -->
+<div class="position-strip">
+  <div class="pos-card">
+    <div class="pos-line"></div>
+    <div class="pos-num">01</div>
+    <div class="pos-title">Complete Clarity</div>
+    <div class="pos-desc">Everything you own, everything you owe, every currency. One place. Always current. No more spreadsheets, no more gaps.</div>
+  </div>
+  <div class="pos-card">
+    <div class="pos-line"></div>
+    <div class="pos-num">02</div>
+    <div class="pos-title">Sharper Decisions</div>
+    <div class="pos-desc">Understand your cash flow, your exposure, your true net equity. Know your position before you make the next move.</div>
+  </div>
+  <div class="pos-card">
+    <div class="pos-line"></div>
+    <div class="pos-num">03</div>
+    <div class="pos-title">Grow &amp; Protect</div>
+    <div class="pos-desc">Optimise your portfolio. Manage risk with the right insurance. Build the wealth your family deserves — and never lose track of it.</div>
+  </div>
+</div>
+
+<!-- WHAT TAMRA TRACKS -->
+<section class="tracks">
+  <div class="tracks-inner">
+    <div class="section-label">What Tamra tracks</div>
+    <h2 class="section-title-light">If you own it,<br><em>Tamra tracks it.</em></h2>
+    <p class="section-sub-light">Every asset class. Every currency. Every geography. All in one place for the first time.</p>
+
+    <div class="asset-grid">
+      <div class="asset-card">
+        <svg class="asset-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+          <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        <div class="asset-name">Real Estate</div>
+        <div class="asset-desc">Completed and off-plan. Installment schedules, equity tracking, payment plan alerts.</div>
+      </div>
+      <div class="asset-card">
+        <svg class="asset-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+        </svg>
+        <div class="asset-name">Investments</div>
+        <div class="asset-desc">Public stocks, private equity, venture — tracked at fair market value with full P&L.</div>
+      </div>
+      <div class="asset-card">
+        <svg class="asset-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+          <rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>
+        </svg>
+        <div class="asset-name">Bank Accounts</div>
+        <div class="asset-desc">All your accounts across all banks and countries. Balances in any currency, live.</div>
+      </div>
+      <div class="asset-card">
+        <svg class="asset-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+        <div class="asset-name">Fixed Income</div>
+        <div class="asset-desc">Sukuk and bonds — coupon schedules, maturity dates, yield tracking. Zakat treatment applied correctly per instrument.</div>
+      </div>
+      <div class="asset-card">
+        <svg class="asset-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+          <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        <div class="asset-name">Crypto</div>
+        <div class="asset-desc">Digital assets across wallets and exchanges. Market value, cost basis, unrealised gains.</div>
+      </div>
+      <div class="asset-card">
+        <svg class="asset-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+          <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
+        </svg>
+        <div class="asset-name">Income &amp; Expenses</div>
+        <div class="asset-desc">Salary, dividends, rental income — alongside all commitments and operating expenses.</div>
+      </div>
+      <div class="asset-card">
+        <svg class="asset-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+          <path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/>
+        </svg>
+        <div class="asset-name">Liabilities</div>
+        <div class="asset-desc">Mortgages, car loans, credit cards — with utilisation tracking and due date alerts.</div>
+      </div>
+      <div class="asset-card">
+        <svg class="asset-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <div class="asset-name">Zakat</div>
+        <div class="asset-desc">Nisab, hawl dates, debt deduction — calculated correctly per asset class, every year.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DECISIONS SECTION -->
+<section class="decisions">
+  <div class="decisions-inner">
+    <div class="decisions-text">
+      <div class="section-label">See the full picture</div>
+      <h2 class="section-title-light">Make better decisions.<br><em>Short term and strategic.</em></h2>
+      <p class="section-sub-light" style="margin-bottom:32px;">Know your cash flow 24 months out. Understand your geographic concentration. See your true net equity before you commit to the next deal.</p>
+
+      <div class="flag-row">
+        <div class="flag-pill">🇦🇪 UAE</div>
+        <div class="flag-pill">🇸🇦 KSA</div>
+        <div class="flag-pill">🇶🇦 Qatar</div>
+        <div class="flag-pill">🇬🇧 UK</div>
+        <div class="flag-pill">🇺🇸 USA</div>
+        <div class="flag-pill">+ any geography</div>
+      </div>
+    </div>
+
+    <div class="decisions-metrics">
+      <div class="metric-card accent">
+        <div class="metric-label">Net Worth</div>
+        <div class="metric-value">$6.4M</div>
+        <div class="metric-sub">Across all assets</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Free Cash Flow</div>
+        <div class="metric-value" style="color:var(--teal-mid);">$29K</div>
+        <div class="metric-sub">Per month</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Future Obligations</div>
+        <div class="metric-value" style="color:#AF5643;">$380K</div>
+        <div class="metric-sub">RE installments due</div>
+      </div>
+      <div class="metric-card accent">
+        <div class="metric-label">Zakat Due</div>
+        <div class="metric-value">$18.4K</div>
+        <div class="metric-sub">Calculated automatically</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GROW & PROTECT -->
+<section class="grow">
+  <div class="grow-inner">
+    <div class="section-label">Beyond tracking</div>
+    <h2 class="section-title-light" style="max-width:560px;">Grow your wealth.<br><em>Protect what you've built.</em></h2>
+    <p class="section-sub-light">Tamra connects you with the right advisors, products, and services — at the right moment.</p>
+
+    <div class="grow-grid">
+      <div class="grow-card">
+        <div class="grow-tag">Wealth Protection</div>
+        <div class="grow-title">Insurance that fits your portfolio</div>
+        <div class="grow-desc">Life, health, property — matched to the assets Tamra already knows about. No gap analysis needed. We already know where you're exposed.</div>
+      </div>
+      <div class="grow-card">
+        <div class="grow-tag">Portfolio Optimisation</div>
+        <div class="grow-title">See where to deploy next</div>
+        <div class="grow-desc">Concentration risk, liquidity gaps, yield opportunities — Tamra surfaces what your portfolio needs before you think to ask.</div>
+      </div>
+      <div class="grow-card">
+        <div class="grow-tag">Advisory</div>
+        <div class="grow-title">Tax, legal, Zakat — covered</div>
+        <div class="grow-desc">Cross-border tax exposure, estate planning, sukuk structuring, certified Zakat review. Connected to the right specialists when you need them.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAMILY & LEGACY -->
+<section class="family">
+  <div class="family-inner">
+    <div>
+      <div class="eyebrow" style="justify-content:flex-start;margin-bottom:28px;"><span></span>Built to last</div>
+      <h2 class="family-title">Never lose track.<br>Not you.<br><em>Not your family.</em></h2>
+      <p class="family-sub">Your complete financial picture — accessible to you, and ready for the people who depend on you.</p>
+    </div>
+    <div class="family-points">
+      <div class="family-point">
+        <div class="fp-dot"></div>
+        <div>
+          <div class="fp-title">Every asset documented</div>
+          <div class="fp-desc">SPAs, payment receipts, ownership certificates — attached directly to each asset. Never search for a document again.</div>
+        </div>
+      </div>
+      <div class="family-point">
+        <div class="fp-dot"></div>
+        <div>
+          <div class="fp-title">Payment plans, never missed</div>
+          <div class="fp-desc">Every installment scheduled, every deadline tracked. Overdue alerts before they become problems.</div>
+        </div>
+      </div>
+      <div class="family-point">
+        <div class="fp-dot"></div>
+        <div>
+          <div class="fp-title">A record your family can rely on</div>
+          <div class="fp-desc">Your full financial picture, organised and accessible. For estate planning, succession, and the moments that matter most.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVACY BANNER -->
+<div class="privacy-banner">
+  <div class="privacy-left">
+    <div class="privacy-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </svg>
+    </div>
+    <div>
+      <div class="privacy-text-title">Your financial data is yours.</div>
+      <div class="privacy-text-sub">End-to-end encrypted. Never shared. Never sold. Built for people who take privacy as seriously as we do.</div>
+    </div>
+  </div>
+  <div style="font-size:12px;color:var(--warm-muted);letter-spacing:.06em;">tamrawealth.com</div>
+</div>
+
+<!-- FOOTER CTA -->
+<section class="footer-cta">
+  <div class="designed-for">Designed for portfolios of $1M+</div>
+  <h2 class="footer-cta-title">Take control<br>of your <em>wealth.</em></h2>
+  <p class="footer-cta-sub">Private beta launching soon.<br>Limited spots. No commitment required.</p>
+  <form class="wl-form" id="footer-form" style="max-width:440px;margin:0 auto 16px;" onsubmit="handleWaitlist(event,'footer')">
+    <input type="email" placeholder="your@email.com" required>
+    <button type="submit">Join Waitlist</button>
+  </form>
+  <p class="wl-note" style="color:rgba(247,247,245,.2);">tamrawealth.com</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Tamra · تمرة</div>
+  <div class="footer-copy">© 2026 Tamra Wealth. All rights reserved.</div>
+</footer>
+
+<script>
+// ── NAV scroll ──
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);
+});
+
+// ── Flipping words ──
+const words=['real estate','investments','bank accounts','fixed income','crypto','private equity'];
+let wi=0;
+const flipEl=()=>document.getElementById('flip-word');
+
+function flipNext(){
+  const el=flipEl();
+  if(!el)return;
+  // Step 1: animate out
+  el.classList.remove('flip-in');
+  el.classList.add('flip-out');
+  // Step 2: after exit completes, swap text and animate in
+  setTimeout(()=>{
+    wi=(wi+1)%words.length;
+    el.textContent=words[wi];
+    el.classList.remove('flip-out');
+    // Force reflow so animation restarts cleanly
+    void el.offsetWidth;
+    el.classList.add('flip-in');
+  }, 420);
+}
+setInterval(flipNext, 3500);
+
+// ── Waitlist ──
+function handleWaitlist(e,src){
+  e.preventDefault();
+  const form=e.target;
+  const email=form.querySelector('input[type=email]')?.value||'';
+  if(src==='hero'){
+    document.getElementById('hero-form').style.display='none';
+    const s=document.getElementById('hero-success');
+    s.style.display='flex';
+  } else {
+    form.innerHTML='<div style="color:#C8A96E;font-size:14px;font-weight:300;letter-spacing:.04em;padding:14px 0;text-align:center;width:100%">✦ &nbsp;You\'re on the list. We\'ll be in touch.</div>';
+  }
+  console.log('Waitlist signup:',src,email);
+  // POST to your backend / Formspree here
+}
+
+// ── Scroll reveal ──
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.style.animation='fadeUp 0.55s ease both';
+      obs.unobserve(e.target);
+    }
+  });
+},{threshold:0.12});
+document.querySelectorAll('.asset-card,.grow-card,.family-point,.metric-card,.pos-card').forEach(el=>{
+  el.style.opacity='0';
+  obs.observe(el);
+});
+</script>
+
+<div style="background:#0A2F2C;border-top:1px solid rgba(200,169,110,.06);padding:28px 52px;">
+  <p style="font-size:11px;font-weight:300;color:rgba(247,247,245,.2);line-height:1.8;max-width:900px;margin:0 auto;text-align:center;letter-spacing:.02em;">
+    <strong style="color:rgba(247,247,245,.3);font-weight:400;">Disclaimer</strong> — Tamra Wealth is a personal financial tracking and organisation platform. The information displayed is based on data you provide and is for informational purposes only. It does not constitute financial, investment, legal, or tax advice. Tamra Wealth is not a licensed financial advisor, investment manager, or regulated financial service. All financial decisions should be made in consultation with qualified professionals.
+  </p>
+</div>
+</body>
+</html>
